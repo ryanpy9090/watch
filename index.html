@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Watch Arcade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="watch-frame">
+        <div class="watch-screen" id="main-container">
+            <!-- Launcher UI -->
+            <div id="launcher" class="view active">
+                <header>
+                    <div id="clock">12:00</div>
+                    <h1>ARCADE</h1>
+                </header>
+                <div class="game-list" id="game-list">
+                    <!-- Games will be injected here -->
+                </div>
+            </div>
+
+            <!-- Game View -->
+            <div id="game-view" class="view">
+                <div id="game-container"></div>
+                <button id="back-btn" class="back-btn">×</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

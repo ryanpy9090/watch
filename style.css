@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap');
+
+:root {
+    --bg-color: #000000;
+    --accent-color: #00f2ff;
+    --text-color: #ffffff;
+    --card-bg: #1a1a1a;
+    --watch-size: 450px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+.watch-frame {
+    width: var(--watch-size);
+    height: var(--watch-size);
+    background: #222;
+    border-radius: 50%;
+    position: relative;
+    padding: 20px;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.1);
+    border: 8px solid #333;
+}
+
+.watch-screen {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+}
+
+.view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.view.active {
+    display: flex;
+}
+
+header h1 {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: #666;
+    margin-top: 5px;
+}
+
+#clock {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 15px;
+    color: var(--text-color);
+}
+
+.game-list {
+    width: 100%;
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 0 80px 0;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+
+.game-list::-webkit-scrollbar {
+    display: none;
+}
+
+.game-item {
+    background: var(--card-bg);
+    width: 80%;
+    margin: 10px auto;
+    padding: 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.game-item:active {
+    transform: scale(0.95);
+    background: #333;
+}
+
+.game-icon {
+    font-size: 1.5rem;
+}
+
+.game-info h3 {
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.back-btn {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+}
+
+#game-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+canvas {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* Specific Game Styles */
+.stat-container {
+    margin-bottom: 15px;
+}
+
+.btn-game {
+    background: var(--accent-color);
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.score-display {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--accent-color);
+}
